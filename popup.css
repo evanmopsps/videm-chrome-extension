@@ -1,0 +1,60 @@
+:root { color-scheme: light; --ink: #192a27; --muted: #51615a; --line: #c6ccc1; --paper: #f8f8f1; --accent: #c8eb79; font: 14px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--ink); background: var(--paper); accent-color: #396344; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+.popup { width: 400px; }
+main { padding: 15px 20px 16px; }
+header, .brand, .actions, h2, .quality { display: flex; align-items: center; }
+header, h2, .quality { justify-content: space-between; }
+header { border-bottom: 1px solid var(--ink); padding-bottom: 9px; }
+.brand { gap: 7px; font-size: 18px; font-weight: 720; letter-spacing: -.035em; }
+.local, small, label, #savings, h2 span { font-size: 12px; color: var(--muted); }
+.local::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #527a37; margin-right: 6px; }
+h1 { font: 400 37px/1.08 Georgia, serif; letter-spacing: -.035em; margin: 13px 0; }
+button, select { color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 5px; font: inherit; }
+button, select, input[type=range] { cursor: pointer; }
+button:disabled { cursor: default; opacity: .46; }
+:focus-visible { outline: 3px solid #3472a1; outline-offset: 2px; }
+::selection { background: var(--accent); color: var(--ink); }
+#drop { width: 100%; height: 112px; display: grid; place-items: center; background: #e9ecdf; border: 1px dashed #84907f; overflow: hidden; padding: 5px; }
+#drop.over, #drop:hover { background: #e0e7d7; border-color: var(--ink); }
+#empty { display: grid; justify-items: center; gap: 3px; }
+#empty svg { width: 32px; height: 32px; margin-bottom: 2px; }
+#preview { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
+#source { display: grid; padding: 6px 0 0; gap: 1px; }
+#name { overflow-wrap: anywhere; }
+.settings { padding-top: 13px; }
+.fields, nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fields label { display: grid; gap: 3px; }
+select { background: #fff; padding: 5px 8px; color: var(--ink); font-size: 14px; width: 100%; }
+.quality { flex-wrap: wrap; margin: 8px 0; }
+output, #meta, #savings, #bytes { font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; margin: 2px 0 0; }
+#result { display: grid; grid-template-columns: 1fr auto; align-items: baseline; border-top: 1px solid var(--line); padding: 6px 0; }
+#bytes { font-size: 19px; }
+#savings { grid-column: 1 / -1; text-align: right; }
+.actions { gap: 5px; }
+.actions button { min-height: 31px; padding: 3px 10px; font-size: 13px; }
+#download { flex: 1; background: var(--accent); border-color: #9bb85f; font-weight: 650; }
+.actions button:hover:enabled, nav a:hover { border-color: var(--ink); }
+#status { font-size: 13px; margin: 8px 0 0; }
+#status:empty { display: none; }
+footer { border-top: 1px solid var(--ink); margin-top: 14px; padding-top: 8px; }
+h2 { margin: 0 0 5px; font-size: 14px; }
+h2 span { font-weight: normal; }
+nav { gap: 0 12px; }
+nav a { color: var(--ink); border-bottom: 1px solid var(--line); text-decoration: none; font-size: 12px; padding: 5px 0; }
+.workbench main { max-width: 1120px; margin: auto; padding: clamp(20px, 4vw, 60px); }
+.workbench h1 { font-size: clamp(40px, 5vw, 72px); margin: 34px 0 24px; }
+.workbench .layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(260px, 1fr); gap: 36px; }
+.workbench #drop { height: 340px; padding: 14px; }
+.workbench #source { padding-top: 12px; }
+.workbench .settings { padding-top: 0; }
+.workbench .quality { margin: 22px 0; }
+.workbench #result { padding: 16px 0; }
+.workbench #bytes { font: 32px Georgia, serif; }
+.workbench .actions button, .workbench select { min-height: 39px; }
+.workbench footer { margin-top: 34px; padding-top: 16px; }
+.workbench nav { grid-template-columns: repeat(4, 1fr); }
+.workbench nav a { padding: 12px 0; font-size: 14px; }
+@media(max-width: 720px) { .workbench .layout { grid-template-columns: minmax(0, 1fr); gap: 20px; } .workbench #drop { height: 200px; } .workbench nav { grid-template-columns: 1fr 1fr; } }

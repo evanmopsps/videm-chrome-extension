@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Videm Image Toolkit: Local Compress & Inspect",
+  "short_name": "Videm Image Toolkit",
+  "version": "1.0.0",
+  "description": "Inspect dimensions, resize images and export WebP, JPEG or PNG locally in Chrome. No uploads or account required.",
+  "permissions": ["contextMenus", "storage"],
+  "icons": {"16":"icons/icon16.png", "32":"icons/icon32.png", "48":"icons/icon48.png", "128":"icons/icon128.png"},
+  "action": {"default_popup":"popup.html", "default_title":"Videm Image Toolkit"},
+  "background": {"service_worker":"background.js", "type":"module"},
+  "homepage_url": "https://videm.ai/?ref=chrome-ext",
+  "content_security_policy": {"extension_pages":"default-src 'self'; script-src 'self'; object-src 'none'; img-src 'self' blob:; connect-src 'self' https: http: data:; style-src 'self'; base-uri 'none'; form-action 'none'"}
+}
