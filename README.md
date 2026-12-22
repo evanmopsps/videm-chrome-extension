@@ -4,6 +4,14 @@ A Manifest V3 extension for inspecting, resizing and compressing images locally 
 
 Right-click a web image and choose **Videm Image Toolkit → Inspect & Compress Image Locally** for the tab-sized editor. This command requests the selected source image from its original URL without credentials. Sites can block direct access; in that case copy the image itself and paste it into the workbench, or drop a saved file. The optional Videm links open online tools without forwarding the image or its URL.
 
+## Videm online tools
+
+- [Videm homepage](https://videm.ai/?ref=chrome-ext)
+- [Batch Image Compressor](https://videm.ai/compress-image?ref=chrome-ext)
+- [AI Image Upscaler](https://videm.ai/image-upscaler?ref=chrome-ext)
+- [Background Remover](https://videm.ai/remove-background?ref=chrome-ext)
+- [Image to Video](https://videm.ai/image-to-video?ref=chrome-ext)
+
 ## Local development and release
 
 1. At `chrome://extensions`, enable Developer mode and choose **Load unpacked**. Select this repository directory (or a directory containing the extracted release ZIP).
