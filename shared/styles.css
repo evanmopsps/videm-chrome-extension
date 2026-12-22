@@ -1,0 +1,676 @@
+:root {
+  color-scheme: dark;
+  --bg: #070b16;
+  --bg-inset: #0b1020;
+  --card: #111627;
+  --card-elevated: #151c31;
+  --secondary: #1a2139;
+  --secondary-hover: #222b49;
+  --muted: #181d2f;
+  --ink: #ebeefb;
+  --ink-secondary: #d7dcf0;
+  --ink-muted: #9fa4b8;
+  --primary: #7d8df9;
+  --primary-hover: #91a0ff;
+  --primary-ink: #060813;
+  --border: #2b3248;
+  --border-strong: #3b4564;
+  --ring: #92a2ff;
+  --accent-soft: rgba(125, 141, 249, 0.14);
+  --accent-border: rgba(125, 141, 249, 0.36);
+  --radius-sm: 10px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 18px;
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  accent-color: var(--primary);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(120% 80% at 50% -10%, rgba(125, 141, 249, 0.10), transparent 58%), var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.popup {
+  width: 400px;
+}
+
+main {
+  padding: 12px 14px 12px;
+}
+
+/* Header: exact Videm AI lockup */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(43, 50, 72, 0.72);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.brand img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.local {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink-secondary);
+}
+
+.local::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 8px rgba(125, 141, 249, 0.8);
+}
+
+/* Title block */
+.hero {
+  margin: 9px 0 8px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.popup .subtitle {
+  display: none;
+}
+
+/* Workspace card matching videm.ai/compress-image */
+.workspace {
+  background: rgba(17, 22, 39, 0.92);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 10px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+.layout {
+  display: grid;
+  gap: 9px;
+}
+
+.source-panel,
+.settings {
+  min-width: 0;
+}
+
+button,
+select {
+  color: inherit;
+  font: inherit;
+}
+
+button,
+select,
+input[type="range"] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(125, 141, 249, 0.35);
+  color: var(--ink);
+}
+
+/* Drop zone */
+#drop {
+  width: 100%;
+  height: 112px;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  border-radius: var(--radius);
+  border: 1px dashed var(--border-strong);
+  background: var(--bg-inset);
+  overflow: hidden;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+#drop.loaded {
+  border-style: solid;
+  border-color: var(--border);
+  background: var(--bg-inset);
+}
+
+#drop.over,
+#drop:hover {
+  border-color: var(--primary);
+  background-color: #10172c;
+}
+
+#drop.loaded:hover {
+  border-color: var(--primary);
+}
+
+#empty {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.drop-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 2px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--primary);
+}
+
+#empty strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+#empty small {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+#preview {
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  border-radius: 8px;
+  object-fit: contain;
+  background: repeating-conic-gradient(#1f2740 0% 25%, #141a2e 0% 50%) 50% / 14px 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+#source {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 2px 0;
+}
+
+#name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#meta {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+/* Settings panel */
+.settings {
+  display: grid;
+  gap: 8px;
+}
+
+.settings-heading {
+  display: none;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.fields label,
+.quality {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.fields label {
+  display: grid;
+  gap: 5px;
+}
+
+select {
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-inset);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+select:hover {
+  border-color: var(--border-strong);
+  background: var(--secondary);
+}
+
+/* Quality slider matching videm.ai/compress-image */
+.quality {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+#level {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: #b4bfff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+output,
+#meta,
+#savings,
+#bytes {
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  margin: 4px 0 2px;
+  border-radius: 999px;
+  background: #242d49;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #b8c2ff;
+  border: 2px solid var(--primary);
+  box-shadow: 0 0 0 3px rgba(125, 141, 249, 0.22);
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+  background: #d2d9ff;
+}
+
+input[type="range"]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Export result readout */
+#result {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--accent-border);
+  background: linear-gradient(180deg, rgba(125, 141, 249, 0.10), rgba(17, 22, 39, 0.72));
+}
+
+#result small {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+#bytes {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+#savings {
+  grid-column: 1 / -1;
+  text-align: right;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #a9b6ff;
+}
+
+/* Buttons: Videm signature periwinkle CTA + dark outlined secondary buttons */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.actions button {
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--secondary);
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.actions button:hover:enabled {
+  border-color: var(--accent-border);
+  background: var(--secondary-hover);
+  color: var(--ink);
+}
+
+#download {
+  flex: 1;
+  border-color: transparent;
+  background: var(--primary);
+  color: var(--primary-ink);
+  font-weight: 650;
+}
+
+#download:hover:enabled {
+  background: var(--primary-hover);
+  border-color: transparent;
+  color: var(--primary-ink);
+}
+
+#status {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #b4bfff;
+}
+
+#status:empty {
+  display: none;
+}
+
+/* Footer: Videm online tool shortcuts */
+footer {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(43, 50, 72, 0.72);
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+h2 span {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--ink-secondary);
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 500;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+nav a:hover {
+  border-color: var(--accent-border);
+  background: var(--secondary);
+  color: var(--ink);
+}
+
+/* Workbench (full-tab editor matching videm.ai/compress-image layout) */
+.workbench main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px clamp(20px, 4vw, 48px) 24px;
+}
+
+.workbench header {
+  padding-bottom: 14px;
+}
+
+.workbench .brand {
+  font-size: 16px;
+  gap: 10px;
+}
+
+.workbench .brand img {
+  width: 30px;
+  height: 30px;
+}
+
+.workbench .hero {
+  margin: 20px 0 18px;
+}
+
+.workbench h1 {
+  font-size: clamp(28px, 3.2vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.workbench .subtitle {
+  display: block;
+  margin-top: 6px;
+  font-size: 14.5px;
+  max-width: none;
+}
+
+.workbench .workspace {
+  padding: 16px;
+  border-radius: var(--radius-xl);
+}
+
+.workbench .layout {
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.workbench .source-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px dashed var(--border);
+  background: rgba(7, 11, 22, 0.65);
+}
+
+.workbench #drop {
+  flex: 1;
+  min-height: 296px;
+  height: 308px;
+  padding: 12px;
+  border-radius: 12px;
+  border-color: rgba(59, 69, 100, 0.75);
+}
+
+.workbench #source {
+  padding: 10px 2px 0;
+}
+
+.workbench #name {
+  font-size: 13.5px;
+}
+
+.workbench #meta {
+  font-size: 12.5px;
+}
+
+.workbench .settings {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 14px;
+  background: rgba(7, 11, 22, 0.56);
+  border: 1px solid rgba(43, 50, 72, 0.75);
+}
+
+.workbench .settings-heading {
+  display: block;
+}
+
+.workbench select {
+  min-height: 38px;
+  padding: 7px 12px;
+  font-size: 14px;
+  border-radius: 12px;
+}
+
+.workbench .quality {
+  margin: 2px 0;
+}
+
+.workbench #result {
+  padding: 13px 15px;
+  border-radius: 14px;
+}
+
+.workbench #bytes {
+  font-size: 26px;
+}
+
+.workbench #savings {
+  font-size: 12.5px;
+}
+
+.workbench .actions {
+  margin-top: auto;
+  gap: 10px;
+}
+
+.workbench .actions button {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.workbench footer {
+  margin-top: 20px;
+  padding-top: 14px;
+}
+
+.workbench h2 {
+  font-size: 13.5px;
+  margin-bottom: 10px;
+}
+
+.workbench nav {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.workbench nav a {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .workbench .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workbench #drop {
+    min-height: 220px;
+    height: 220px;
+  }
+  .workbench nav {
+    grid-template-columns: 1fr 1fr;
+  }
+}

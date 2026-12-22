@@ -3,24 +3,45 @@ import { tools, toolUrl } from './tools.js';
 
 export function mount() {
   const spacious = document.body.classList.contains('workbench');
+  const logoSize = spacious ? 30 : 24;
   document.querySelector('main').innerHTML = `
-    <header><div class="brand"><img src="icons/icon32.png" alt="" width="24" height="24">Videm</div><span class="local">On-device</span></header>
-    <h1>${spacious ? 'Image workbench' : 'Image toolkit'}</h1>
-    <div class="layout"><section aria-label="Source image">
-      <input type="file" id="file" hidden accept="${formats.join(',')}">
-      <button id="drop" title="Choose or replace image">
-        <span id="empty"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="6" width="32" height="28" rx="2"/><circle cx="14" cy="15" r="3"/><path d="m5 28 8-7 6 5 7-9 9 10"/></svg><strong>Choose an image</strong><small>or drop a file here · ⌘ / Ctrl + V to paste</small></span>
-        <img hidden id="preview" alt="Source image preview">
-      </button>
-      <div id="source" hidden><strong id="name"></strong><small id="meta"></small></div>
-    </section><section class="settings" aria-label="Export settings">
-      <div class="fields"><label>Format<select id="format"><option value="image/webp">WebP</option><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option></select></label>
-      <label>Max width<select id="width"><option value="0">Original</option><option value="1920">1920px</option><option value="1280">1280px</option><option value="800">800px</option></select></label></div>
-      <label class="quality">Quality <output id="level" for="quality">80%</output><input type="range" id="quality" min="40" max="95" value="80"></label>
-      <div id="result" hidden><small>Export size</small><strong id="bytes"></strong><span id="savings"></span></div>
-      <div class="actions"><button id="download" disabled>Download</button><button id="copy" title="Copy image and export statistics" disabled>Copy data</button><button id="reset" disabled>Reset</button></div>
-      <p id="status" role="status" aria-live="polite"></p>
-    </section></div>
+    <header>
+      <div class="brand"><img src="icons/videm-logo.png" alt="" width="${logoSize}" height="${logoSize}"><span>VIDEM AI</span></div>
+      <span class="local">On-device</span>
+    </header>
+    <div class="hero">
+      <h1>${spacious ? 'Local Image Workbench' : 'Image Toolkit'}</h1>
+      <p class="subtitle">${spacious ? 'Inspect dimensions, resize, and export WebP, JPEG, or PNG locally in Chrome — zero uploads.' : 'Compress, resize & inspect locally in Chrome.'}</p>
+    </div>
+    <div class="workspace">
+      <div class="layout">
+        <section class="source-panel" aria-label="Source image">
+          <input type="file" id="file" hidden accept="${formats.join(',')}">
+          <button id="drop" title="Choose or replace image">
+            <span id="empty">
+              <span class="drop-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </span>
+              <strong>Choose an image</strong>
+              <small>or drop a file here · ⌘ / Ctrl + V to paste</small>
+            </span>
+            <img hidden id="preview" alt="Source image preview">
+          </button>
+          <div id="source" hidden><strong id="name"></strong><small id="meta"></small></div>
+        </section>
+        <section class="settings" aria-label="Export settings">
+          <p class="settings-heading">Compression settings</p>
+          <div class="fields">
+            <label>Format<select id="format"><option value="image/webp">WebP</option><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option></select></label>
+            <label>Max width<select id="width"><option value="0">Original</option><option value="1920">1920px</option><option value="1280">1280px</option><option value="800">800px</option></select></label>
+          </div>
+          <label class="quality">Quality <output id="level" for="quality">80%</output><input type="range" id="quality" min="40" max="95" value="80"></label>
+          <div id="result" hidden><small>Export size</small><strong id="bytes"></strong><span id="savings"></span></div>
+          <div class="actions"><button id="download" disabled>Download</button><button id="copy" title="Copy image and export statistics" disabled>Copy data</button><button id="reset" disabled>Reset</button></div>
+          <p id="status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </div>
     <footer><h2>Free tools on Videm <span>Online ↗</span></h2><nav aria-label="Videm online tools"></nav></footer>`;
   const $ = id => document.getElementById(id);
   for (const [slug, title] of tools) {
@@ -54,6 +75,7 @@ export function mount() {
     bitmap = source = null;
     $('preview').removeAttribute('src');
     URL.revokeObjectURL(previewUrl);
+    $('drop').classList.remove('loaded');
     $('preview').hidden = $('source').hidden = $('reset').disabled = true;
     $('empty').hidden = false;
     $('file').value = '';
@@ -87,6 +109,7 @@ export function mount() {
       source = file;
       previewUrl = URL.createObjectURL(file);
       $('preview').src = previewUrl;
+      $('drop').classList.add('loaded');
       $('preview').hidden = $('source').hidden = false;
       $('empty').hidden = true;
       $('name').textContent = file.name;

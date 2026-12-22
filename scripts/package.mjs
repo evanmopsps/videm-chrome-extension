@@ -4,7 +4,20 @@ import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
-const files = ['manifest.json', 'background.js', 'popup.html', 'popup.css', 'popup.js', 'workbench.html', 'workbench.js', 'shared/compressor.js', 'shared/editor.js', 'shared/tools.js', ...Object.values(manifest.icons)];
+const files = [
+  'manifest.json',
+  'background.js',
+  'popup.html',
+  'popup.js',
+  'workbench.html',
+  'workbench.js',
+  'shared/styles.css',
+  'shared/compressor.js',
+  'shared/editor.js',
+  'shared/tools.js',
+  'icons/videm-logo.png',
+  ...Object.values(manifest.icons),
+];
 mkdirSync('dist', { recursive: true });
 const stage = mkdtempSync('dist/.package-');
 const target = `dist/videm-image-toolkit-v${manifest.version}.zip`;
